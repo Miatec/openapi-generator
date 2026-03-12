@@ -43,12 +43,10 @@ class {{classname}} : public oatpp::DTO {
 {{/isEnum}}
 
 {{#isEnum}}
-typedef {{dataType}} {{classname}};
-class {{classname}}Values {
-public:
+ENUM({{classname}}, int,
 {{#allowableValues}}
 {{#enumVars}}
-  static {{classname}} {{name}}(void) { return "{{value}}"; }
+ VALUE({{name}}, {{-index}}, "{{value}}"){{^-last}},{{/-last}}
 {{/enumVars}}
 {{/allowableValues}}
 };
