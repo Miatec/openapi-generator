@@ -1,0 +1,1 @@
+java -jar modules\openapi-generator-cli\target\openapi-generator-cli.jar generate  -i samples\json\enum-validation.json -g cpp-oatpp-client -o samples\json\cpp-oatpp-client --global-property debugModels=true > samples\json\enum-validation_modele.txt

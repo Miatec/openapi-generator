@@ -42,17 +42,33 @@ class {{classname}} : public oatpp::DTO {
 #include OATPP_CODEGEN_END(DTO)
 {{/isEnum}}
 
+// Original generation 
+
+/*
 {{#isEnum}}
 typedef {{dataType}} {{classname}};
 class {{classname}}Values {
 public:
 {{#allowableValues}}
 {{#enumVars}}
-  static {{classname}} {{value}}(void) { return "{{value}}"; }
+  static {{classname}} {{name}}(void) { return "{{value}}"; }
 {{/enumVars}}
 {{/allowableValues}}
 };
 {{/isEnum}}
+*/
+
+{{#isEnum}}
+ENUM({{classname}}, int,
+{{#allowableValues}}
+{{#enumVars}}
+ VALUE({{name}}, {{x-enum-index}}, "{{value}}"),
+{{/enumVars}}
+{{/allowableValues}}
+};
+{{/isEnum}}
+
+
 
 } // namespace {{modelNamespace}}
 

@@ -179,14 +179,55 @@ public class CppOatppClientCodegen extends AbstractCppCodegen {
 
     @Override
     public CodegenModel fromModel(String name, Schema model) {
-        CodegenModel codegenModel = super.fromModel(name, model);
 
+
+        LOGGER.info("Processing model: {}", name);
+
+        CodegenModel codegenModel = super.fromModel(name, model);
         Set<String> oldImports = codegenModel.imports;
         codegenModel.imports = new HashSet<>();
         for (String imp : oldImports) {
             String newImp = toModelImport(imp);
             if (!newImp.isEmpty()) {
                 codegenModel.imports.add(newImp);
+            }
+        }
+ 
+        if (codegenModel.allowableValues != null){
+            LOGGER.info("allowableValues detected");
+            if(codegenModel.allowableValues.get("values") != null)
+            {
+                LOGGER.info("Enum detected: odegenModel.allowableValues.get(values) != null");
+/*                 List<String> values =(List<String>) codegenModel.allowableValues.get("enumVars");
+                for(String value : values)
+                {
+                    LOGGER.info("Enum detected: {}  - {} ", name, value);
+                }
+                    */
+                
+            }
+            else{
+                    LOGGER.info("Enum detected: odegenModel.allowableValues.get(values) == null");
+            }
+            if(codegenModel.allowableValues.get("enumVars") != null){
+                LOGGER.info("Enum detected: odegenModel.allowableValues.get(enumVars) != null");
+
+            List<Map<String, Object>> enumVars = (List<Map<String, Object>>) codegenModel.allowableValues.get("enumVars");
+            if (enumVars != null) {
+                int i = 0;
+                LOGGER.info("enumVars != null");
+                for (Map<String, Object> var : enumVars) {
+                    LOGGER.info("Enum detected: {} {} ", name, i);
+                    var.put("enumIndex", i++);
+                }
+            }
+            else
+            {
+                LOGGER.info("enumVars == null");
+            }
+            }
+            else{
+                LOGGER.info("Enum detected: odegenModel.allowableValues.get(enumVars) == null");
             }
         }
 
@@ -198,7 +239,36 @@ public class CppOatppClientCodegen extends AbstractCppCodegen {
             codegenModel.vendorExtensions.put("x-is-string-enum-container", true);
         }
         return codegenModel;
+
     }
+
+public Map<String, Object> postProcessModelsEnum(Map<String, Object> objs) {
+
+    LOGGER.info("postProcessModelsEnum");
+
+    List<Map<String, Object>> models = (List<Map<String, Object>>) objs.get("models");
+
+    for (Map<String, Object> mo : models) {
+        CodegenModel model = (CodegenModel) mo.get("model");
+
+        if (model.isEnum && model.allowableValues != null) {
+
+            LOGGER.info("model.isEnum && model.allowableValues != null");
+            List<Map<String, Object>> enumVars =
+                (List<Map<String, Object>>) model.allowableValues.get("enumVars");
+
+            if (enumVars != null) {
+                int i = 0;
+                for (Map<String, Object> var : enumVars) {
+                    var.put("x-enum-index", i++);
+                    LOGGER.info("Enum {}", i);
+                }
+            }
+        }
+    }
+
+    return objs;
+}
 
     @Override
     public CodegenOperation fromOperation(String path, String httpMethod, Operation operation, List<Server> servers) {

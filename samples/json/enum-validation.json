@@ -1,0 +1,121 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Enumeration validation API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8080"
+    }
+  ],
+  "paths": {
+    "/enumerations/foo": {
+      "get": {
+        "operationId": "getFoo",
+        "summary": "Get FooDto",
+        "responses": {
+          "200": {
+            "description": "FooDto returned",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FooDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "putFoo",
+        "summary": "Update FooDto",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FooDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "FooDto updated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FooDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/enumerations/foo/{name}/{enumValue}": {
+      "patch": {
+        "operationId": "patchFoo",
+        "summary": "Patch Foo using path parameters",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "enumValue",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/EnumFoo"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Patched FooDto",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FooDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EnumFoo": {
+        "type": "string",
+        "enum": [
+          "Enum-Foo-Foo",
+          "Enum-Foo-Bar",
+          "Enum-Foo-Baz"
+        ]
+      },
+      "FooDto": {
+        "type": "object",
+        "required": [
+          "name",
+          "enumValue"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "enumValue": {
+            "$ref": "#/components/schemas/EnumFoo"
+          }
+        }
+      }
+    }
+  }
+}
